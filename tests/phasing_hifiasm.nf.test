@@ -1,0 +1,31 @@
+nextflow_pipeline {
+    name "HiFi and Hi-C assembly with Hifiasm test reads"
+    script "../main.nf"
+    tag "pipeline"
+    tag "hic_phasing"
+
+    test("Publishes both haplotype FASTAs from real Hifiasm outputs") {
+        when {
+            params {
+                input = "$projectDir/tests/samplesheets/phasing_hifiasm.yaml"
+                outdir = "$outputDir"
+                ontreads = null
+                ref_fasta = null
+                ref_gff = null
+                hic_trim = false
+            }
+        }
+        then {
+            assert workflow.success
+            def assemblyDir = path("$outputDir/hifi_hic/assembly/hifiasm")
+            def hap1 = assemblyDir.resolve("hifi_hic_hap1.fa.gz")
+            def hap2 = assemblyDir.resolve("hifi_hic_hap2.fa.gz")
+            // Hifiasm emits an empty hap2 GFA for this fixture. Its FASTA must still be published.
+            assert snapshot(
+                hap1,
+                hap2,
+                removeNextflowVersion("$outputDir/pipeline_info/nf_core_genomeassembler_software_versions.yml")
+            ).match()
+        }
+    }
+}

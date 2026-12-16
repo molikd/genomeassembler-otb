@@ -1,0 +1,8 @@
+- sample: hifi_hic
+  strategy: single
+  assembler: hifiasm
+  hifiasm_hic_phasing: true
+  hifiasm_args: "-f0"
+  hifireads: https://raw.githubusercontent.com/nf-core/test-datasets/15e555b16877659200f7d3150c83adb703a429c8/data/genomics/homo_sapiens/pacbio/fastq/test_hifi.fastq.gz
+  hic_F: https://raw.githubusercontent.com/nf-core/test-datasets/15e555b16877659200f7d3150c83adb703a429c8/data/genomics/homo_sapiens/illumina/fastq/test_1.fastq.gz
+  hic_R: https://raw.githubusercontent.com/nf-core/test-datasets/15e555b16877659200f7d3150c83adb703a429c8/data/genomics/homo_sapiens/illumina/fastq/test_2.fastq.gz

@@ -1,0 +1,31 @@
+{
+    "Publishes both haplotype FASTAs from real Hifiasm outputs": {
+        "content": [
+            "hifi_hic_hap1.fa.gz:md5,ff2a62b902c4961be95009b563e4379c",
+            "hifi_hic_hap2.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
+            {
+                "BGZIP_HIFI": {
+                    "htslib": "1.23.1",
+                    "xz": "5.8.3"
+                },
+                "FASTPLONG": {
+                    "fastplong": "0.4.1"
+                },
+                "GFA2FA_HIFI": {
+                    "gfatools": "0.5-r234"
+                },
+                "HIFIASM_HIC": {
+                    "hifiasm": "0.25.0-r726"
+                },
+                "Workflow": {
+                    "nf-core/genomeassembler": "v2.1.0dev"
+                }
+            }
+        ],
+        "timestamp": "2026-12-16T07:52:10.474871891",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
