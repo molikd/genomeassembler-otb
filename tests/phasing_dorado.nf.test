@@ -16,7 +16,7 @@ nextflow_workflow {
                 """
                 input[0] = Channel.of('sampleA', 'sampleB', 'unphased').map { id ->
                     [meta: [
-                        id: id, strategy: 'single', assembler_hifi: 'hifiasm',
+                        id: id, strategy: 'single', assembler_hifi: 'hifiasm', trimmer: params.trimmer,
                         hifiasm_hic_phasing: id != 'unphased', scaffold_hic: false,
                         scaffold_ragtag: true, scaffold: false, polish: 'dorado',
                         ontreads: file("https://raw.githubusercontent.com/nf-core/test-datasets/genomeassembler/A_thaliana_Col-0_2mb/ONT-Col-0_test_data.fastq.gz"),
