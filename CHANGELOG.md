@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- Add optional HiFi + Hi-C phasing with hifiasm. Retain both haplotypes under the original sample ID through polishing, scaffolding, QC and export ([@molikd](https://github.com/molikd)).
+
 - [#267](https://github.com/nf-core/genomeassembler/issues/267) Template update to 4.2.2
 
 - [#262](https://github.com/nf-core/genomeassembler/pull/262) Updated to nf-core template version 4.2.1
@@ -14,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#266](https://github.com/nf-core/genomeassembler/pull/266) Added the `trimmer` parameter / samplesheet field, allowing selection of either `fastplong` or `chopper`. The trimming / filtering step can also be skipped by setting `trimmer = "none"`.
 
 ### `Fixed`
+
+- [#256](https://github.com/nf-core/genomeassembler/pull/256) Preserve both phased Hi-C BWA index directories when publishing links and verify sample/mate identity in hifiasm routing tests ([@molikd](https://github.com/molikd)).
 
 ### `Changed`
 
@@ -29,15 +33,11 @@ codenamegenerator.com stopped working. Codenames from now on will be song titles
 
 ### `Added`
 
-- Add optional HiFi + Hi-C phasing with hifiasm. Retain both haplotypes under the original sample ID through polishing, scaffolding, QC and export ([@molikd](https://github.com/molikd)).
-
 - [#252](https://github.com/nf-core/genomeassembler/pull/252) Added `AGENTS.md`
 
 - [#233](https://github.com/nf-core/genomeassembler/pull/233) Update `tower.yml` with the report paths (the execution trace pattern was fixed in [#259](https://github.com/nf-core/genomeassembler/pull/259), found in review by @Vicbeg).
 
 ### `Fixed`
-
-- [#256](https://github.com/nf-core/genomeassembler/pull/256) Preserve both phased Hi-C BWA index directories when publishing links and verify sample/mate identity in hifiasm routing tests ([@molikd](https://github.com/molikd)).
 
 - [#248](https://github.com/nf-core/genomeassembler/pull/248) Retain supplied assemblies without long reads and reject unsupported Jellyfish requests during initialization ([@molikd](https://github.com/molikd)).
 
